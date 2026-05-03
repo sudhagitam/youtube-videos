@@ -2,6 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "env": {
-    "NEXT_PUBLIC_YOUTUBE_CHANNEL_ID": "UC02SnmKdAIz1a-Vt7om9dbQ"
+    "NEXT_PUBLIC_YOUTUBE_CHANNEL_ID": "UCns2x98dVqgAYJDLt8vGEFw",
+    "NEXT_PUBLIC_APP_NAME": "Katti Brothers",
+    "NEXT_PUBLIC_ORGANIZATION_NAME": "Kids@Fun"
   }
 }
