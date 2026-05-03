@@ -4,7 +4,7 @@
  * Features: intersection observer, pagination, loading state
  */
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback, useState } from 'react';
 
 interface UseInfiniteScrollProps {
   onLoadMore: () => void;
@@ -67,39 +67,23 @@ export const usePagination = <T,>(
   items: T[],
   itemsPerPage: number = 12
 ) => {
-  const [currentPage, setCurrentPage] = useCallback(
-    () => {
-      return (
-        items: T[],
-        itemsPerPage: number
-      ): { currentItems: T[]; totalPages: number; currentPage: number } => {
-        const page = 1; // This would be state in real usage
-        const totalPages = Math.ceil(items.length / itemsPerPage);
-        const startIdx = (page - 1) * itemsPerPage;
-        const endIdx = startIdx + itemsPerPage;
+  const [currentPage, setCurrentPage] = useState(1);
 
-        return {
-          currentItems: items.slice(0, endIdx),
-          totalPages,
-          currentPage: page,
-        };
-      };
-    },
-    []
-  );
-
-  // Simple pagination - returns items up to current page count
-  const paginatedItems = items.slice(0, currentPage * itemsPerPage);
   const totalPages = Math.ceil(items.length / itemsPerPage);
+  const startIdx = (currentPage - 1) * itemsPerPage;
+  const endIdx = startIdx + itemsPerPage;
+  const paginatedItems = items.slice(0, endIdx);
 
   const loadMore = useCallback(() => {
-    // In component, this would increment page count
-  }, []);
+    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+  }, [totalPages]);
 
   return {
     paginatedItems,
     totalPages,
-    canLoadMore: paginatedItems.length < items.length,
+    currentPage,
+    setCurrentPage,
+    canLoadMore: currentPage < totalPages,
     loadMore,
   };
 };

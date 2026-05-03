@@ -37,3 +37,5 @@ yarn-error.log*
 .cache/
 dist/
 *.tsbuildinfo
+
+.vercel
